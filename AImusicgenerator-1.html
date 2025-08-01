@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mood-Based Playlist Generator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      background-color: black;
+      color: limegreen;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      transition: background-color 0.5s, color 0.5s;
+    }
+    .container {
+      margin-top: 50px;
+    }
+    .playlist {
+      border: 2px solid limegreen;
+      padding: 20px;
+      margin: 20px;
+      background-color: black;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dark-mode {
+      background-color: #1e1e1e;
+      color: #f8f9fa;
+    }
+    .toggle-container {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toggle-container">
+    <button id="darkModeToggle" class="btn btn-outline-light">Toggle Dark Mode</button>
+  </div>
+  <div class="container">
+    <h1>Mood-Based Playlist Generator</h1>
+    <p>Discover music that matches your mood!</p>
+    <form id="moodForm">
+      <label for="mood">Select Your Mood:</label>
+      <select name="mood" id="mood" class="form-select">
+        <option value="Happy">Happy</option>
+        <option value="Sad">Sad</option>
+        <option value="Energetic">Energetic</option>
+        <option value="Chill">Chill</option>
+      </select>
+      <button type="submit" class="btn btn-success mt-3">Generate Playlist</button>
+    </form>
+    <div id="playlist" class="playlist"></div>
+  </div>
+
+  <script>
+    const playlists = {
+      "Happy": [
+        ["Happy - Pharrell Williams", "Can't Stop The Feeling - Justin Timberlake", "Walking on Sunshine - Katrina & The Waves"],
+        ["Best Day of My Life - American Authors", "On Top of the World - Imagine Dragons", "Good Time - Owl City & Carly Rae Jepsen"]
+      ],
+      "Sad": [
+        ["Someone Like You - Adele", "Fix You - Coldplay", "Yesterday - The Beatles"],
+        ["Let Her Go - Passenger", "Hurt - Johnny Cash", "The Night We Met - Lord Huron"]
+      ],
+      "Energetic": [
+        ["Eye of the Tiger - Survivor", "Stronger - Kanye West", "We Will Rock You - Queen"],
+        ["Uptown Funk - Bruno Mars", "Bang Bang - Jessie J, Ariana Grande, Nicki Minaj", "Titanium - David Guetta ft. Sia"]
+      ],
+      "Chill": [
+        ["Weightless - Marconi Union", "Sunset Lover - Petit Biscuit", "Cold Little Heart - Michael Kiwanuka"],
+        ["Lo-fi Study Beats", "Night Owl - Galimatias", "Lush Life - Zara Larsson"]
+      ]
+    };
+
+    document.getElementById("moodForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      const mood = document.getElementById("mood").value;
+      const playlistDiv = document.getElementById("playlist");
+      const moodPlaylists = playlists[mood];
+      const randomIndex = Math.floor(Math.random() * moodPlaylists.length);
+      const selectedPlaylist = moodPlaylists[randomIndex];
+
+      playlistDiv.innerHTML = `<h2>${mood} Playlist</h2><ul>` + selectedPlaylist.map(song => `<li>${song}</li>`).join('') + `</ul>`;
+      playlistDiv.classList.add("show");
+    });
+
+    document.getElementById("darkModeToggle").addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+      this.classList.toggle("btn-outline-dark");
+      this.classList.toggle("btn-outline-light");
+    });
+  </script>
+</body>
+</html>
